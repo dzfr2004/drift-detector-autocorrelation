@@ -30,8 +30,13 @@ Rules written before the runs they describe: `results/Further_changes_protocol.t
 
 ## To rerun from the start
 1. Get the MOA jar from CapyMOA 0.15.1: `pip install --no-deps capymoa==0.15.1`, then copy `capymoa/jar/moa.jar` from the installed package. It is not included here.
-2. Save `code/Engine_E1_to_E4.java` as `E.java` and compile it with OpenJDK 21: `javac -cp moa.jar E.java`.
-3. Generate the simulated sequences: `python code/generate_sequences.py seq`. Run the engine from inside `seq`, because the lists use relative paths. The commands are in `code/run1.sh` to `run3.sh`. Create the output folder `o/` first.
+2. Save `code/Engine_E1_to_E4.java` as `E.java` and compile it with OpenJDK 21: `javac -cp moa.jar E.java`. On a Mac with Homebrew, Java may be installed but not found. Then run `export PATH="$(brew --prefix openjdk@21)/bin:$PATH"` first.
+3. Generate the simulated sequences: `python code/generate_sequences.py seq`. Run the engine from inside `seq`, because the lists use relative paths. The commands are in `code/run1.sh` to `run3.sh`. Create the output folder `o/` first. Example, from the repository folder:
+   ```
+   (cd seq && grep MK_p0.2_k4 list1.txt > one1.txt && java -Xmx5g -cp ../moa.jar:.. E e1 one1.txt ../e1_rerun.csv)
+   python code/compare_rerun.py e1 e1_rerun.csv
+   ```
+   HDDM-W needs one thread. The engine uses two, and the MOA class of HDDM-W shares static state between them, so its results change from run to run. To reproduce the saved HDDM-W rows, change `newFixedThreadPool(2)` to `newFixedThreadPool(1)` in `E.java` and compile again.
 4. Download the public streams listed in Table 3 of the article. They are not included, because several have no clear licence. INSECTS came from two public GitHub copies: `durga256/OnlineLearning_ML` (abrupt balanced, SHA-256 e4819251b250...) and `w4k2/stream-datasets` (abrupt imbalanced, cut at 20 MB, two merged classes).
 
 ## Tested versions and run times
@@ -41,7 +46,7 @@ Tested on macOS (Apple Silicon) with Python 3.14.6, numpy 2.5.5, pandas 3.1.2 an
 The main Java runs took about five hours in total on two CPU cores, as stated in the article.
 
 ## Known gaps
-- `run2.sh` calls a Java class `F` and `run3.sh` uses a folder `h` with isolated copies of HDDM-W. Neither is in this repository. The commands that need them will not run as written.
+- `run2.sh` calls a Java class `F` and `run3.sh` uses a folder `h` with isolated copies of HDDM-W. Neither is in this repository. The commands that need them will not run as written. For HDDM-W, the one-thread change above replaces `h`. It was tested on one E2 condition (`MK_p0.2_k4`), where all rows were identical to the saved ones.
 - The simulated sequence files were not compared byte for byte with the original run, because the originals were not kept.
 - The code was written and run with the AI assistant Claude (Anthropic). The authors have not yet checked it by hand.
 
