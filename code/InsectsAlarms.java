@@ -1,0 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
+import java.util.*;import java.io.*;import java.nio.file.*;import java.util.concurrent.*;
+public class Ins{public static void main(String[] a)throws Exception{List<Callable<String>> J=new ArrayList<>();for(String l:Files.readAllLines(Paths.get(a[0]))){String[] q=l.split(" ");byte[] x=Files.readAllBytes(Paths.get(q[0]));int c=Integer.parseInt(q[2]),e=Integer.parseInt(q[3]),z=Integer.parseInt(q[4]);J.add(()->{SplittableRandom R=new SplittableRandom(5000L+q[1].hashCode());double ab=E.pw(x,c,e);byte[][] B=E.boot(x,c,e,1,30,R),C=E.boot(x,c,e,ab,30,R);StringBuilder o=new StringBuilder();for(E.Sp s:E.T)for(int k=0;k<3;k++){int g=k==0?-1:E.match(s,k==1?B:C,1);double v=k==0?s.def:s.g(g);o.append(q[1]+","+s.n+","+"ABC".charAt(k)+","+v+","+ab+","+(z-e)+","+E.cnt(E.mk(s,v),x,e,z)+"\n");}return o.toString();});}
+E.par(J,a[1],"stretch,det,arm,thr,block,n,alarms");}}

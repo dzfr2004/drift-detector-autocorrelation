@@ -1,0 +1,16 @@
+Analyses fixed before they were run
+A. New drift types in E2. Same histories, seeds and 26 conditions as E2. Six new changes per stream:
+   rise of 100% for 500 and for 1,000 instances, then return; rise of 50% for 500 and for 1,000, then return;
+   lasting rise of 10%, abrupt and over 1,000 instances.
+   Detectors are compared at exactly 1 false alarm per 10,000, by the interpolation already used.
+   Primary detection for temporary rises: an alarm before the rise ends. Secondary: an alarm within 2,000 instances.
+   Lasting rises: an alarm within 2,000 instances. Outcomes: first place per condition, margin of CUSUM to the next detector.
+B. Arm C overshoot. At the median Arm C threshold of each condition and detector, alarms are counted on fresh windows of 10,000
+   (first 100 sequences of E1, same generator) and on one block resample of each window (automatic block length).
+   If joins between blocks cause the overshoot, the ratio of the two rates is near the overshoot itself.
+C. INSECTS. Streams: abrupt balanced (52,848; documented changes 14352, 19500, 33240, 38682, 39510) and the first 71,006 instances of
+   abrupt imbalanced (first documented change 83859). Learners HT, NB, LR as in E4, never reset.
+   Stretches of the balanced stream with at least 13,000 instances: skip 3,000, calibrate on 5,000, evaluate the rest.
+   Imbalanced: skip 3,000, calibrate on 10,000, evaluate the rest. Arms A, B, C, target 1 per 10,000, 30 resamples.
+   Also reported: lag-1 autocorrelation and variance ratios of the errors, and the block-permutation test of a constant error rate.
+Written 2026-12-20 08:50:25 UTC

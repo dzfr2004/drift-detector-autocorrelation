@@ -1,0 +1,4 @@
+s2/ID_p0.2_k1_nc5000.bin 6 ID_p0.2_k1
+s2/MK_p0.2_k4_nc5000.bin 6 MK_p0.2_k4
+s2/MK_p0.2_k9_nc5000.bin 6 MK_p0.2_k9
+s2/LM_p0.2_k9_nc5000.bin 6 LM_p0.2_k9

@@ -1,0 +1,71 @@
+E2 median false alarms, dependent: {'A': 8.2, 'B': 13.58, 'C': 1.38}
+E2 median false alarms, independent: {('ID_p0.1_k1', 'B'): 0.97, ('ID_p0.1_k1', 'C'): 0.9, ('ID_p0.2_k1', 'B'): 0.85, ('ID_p0.2_k1', 'C'): 0.88}
+E2 tau, nine {'A ind, A dep': 0.31, 'B ind, B dep': 0.13, 'C ind, C dep': 0.67, 'A ind, C dep': 0.47}
+E2 tau, ten {'A ind, A dep': 0.44, 'B ind, B dep': 0.16, 'C ind, C dep': 0.64, 'A ind, C dep': 0.26}
+E2 loss when the winner on independent errors is picked in arm A 0.28
+E2 loss when the winner on independent errors is picked in arm C 0.23
+E2 detection rate, nine: {'A': 0.87, 'B': 0.92, 'C': 0.64}
+E3 tau shuffled (P) against original (O), nine: {'A': 0.57, 'B': 0.32, 'C': 0.42}
+E1 prediction factors, median over detectors: chosen horizon 1.33, 1,000 instances 3.14
+E4 positive control, % flagged
+baseline     block1  block1000  block200  block50  markov
+rho pattern                                              
+0.0 alt2000    74.3       12.3      33.6     50.5    73.4
+    alt5000    68.0        4.8       0.7      9.5    33.9
+    double     23.0        7.5       3.6      0.0    11.8
+    none        2.5        2.3       2.0      2.3     3.2
+    steps      61.8        8.9       3.6      3.2    22.0
+0.6 alt2000    99.3        4.5       3.4     12.7    14.5
+    alt5000    99.8        3.0       3.0      1.1     6.6
+    double     96.8        6.1       6.4      1.1     1.8
+    none       94.8        6.4       5.5      9.8     3.6
+    steps     100.0       10.0       7.3      1.4     4.1
+Equal rates: first place by composite {'CUSUM': 24} and by detection {'CUSUM': 24}
+Equal rates: tau independent and dependent 0.79
+Equal rates: loss of the default choice, composite 0.21, detection 0.13
+Horizon test: frozen better than 1,000 in 10 of 10 | median factors {'frozen': 1.21, 'long': 1.74, 'common': 1.28}
+E1, error rate 0.2, independent and Markov with ratio 4: {'HDDM-A': (0.06, 54.4), 'CUSUM': (0.16, 1.7)}
+Horizon test factors
+det     ADWIN  CUSUM  DDM  EDDM  EWMA  HDDM-A  HDDM-W   PH  RDDM  SEED  STEPD
+frozen    1.2    1.1  1.3   1.1   1.2     1.5     1.3  1.2   1.3   1.4    1.1
+long      1.7    1.2  2.4   1.3   2.1     6.0     1.7  1.2   1.7   2.0    1.7
+common    1.9    1.7  1.3   1.1   2.1     2.8     1.2  2.2   1.2   1.3    1.2
+Frozen against common 30: better 6 equal 2 worse 3
+Kinds of change at equal rates
+  lasting 25-100%: CUSUM first in 24, ADWIN in 0, lead 8.1 points, tau 0.79, loss at defaults 0.13, at equal rates 0.00
+  lasting 10%: CUSUM first in 19, ADWIN in 0, lead 5.2 points, tau 0.72, loss at defaults 0.26, at equal rates 0.03
+  temporary 1,000: CUSUM first in 19, ADWIN in 5, lead 4.3 points, tau 0.73, loss at defaults 0.12, at equal rates 0.02
+  temporary 500: CUSUM first in 10, ADWIN in 11, lead -0.2 points, tau 0.70, loss at defaults 0.11, at equal rates 0.03
+  +100% for 500: CUSUM first in 7, ADWIN in 13, lead -1.8 points, tau 0.57, loss at defaults 0.08, at equal rates 0.02
+  +100% for 1,000: CUSUM first in 12, ADWIN in 10, lead -0.1 points, tau 0.58, loss at defaults 0.07, at equal rates 0.04
+  +50% for 500: CUSUM first in 12, ADWIN in 7, lead 0.2 points, tau 0.69, loss at defaults 0.19, at equal rates 0.05
+  +50% for 1,000: CUSUM first in 20, ADWIN in 3, lead 6.6 points, tau 0.70, loss at defaults 0.19, at equal rates 0.05
+  +10% abrupt: CUSUM first in 18, ADWIN in 0, lead 6.3 points, tau 0.72, loss at defaults 0.26, at equal rates 0.02
+  +10% gradual: CUSUM first in 19, ADWIN in 0, lead 3.9 points, tau 0.71, loss at defaults 0.25, at equal rates 0.09
+Arm C thresholds, median rate on new sequences 1.25, on block resamples 0.98, median ratio 1.31
+E3 tau of mean ranks, three temporal datasets: {'A': 0.54, 'B': 0.2, 'C': 0.51, 'C, blocks': 0.71, 'A shuffled, C original': 0.42}
+Change test, % flagged
+block          50      200     1000
+rho pattern                        
+0.0 alt2000   31.50    0.75    0.00
+    alt5000  100.00  100.00    0.00
+    double   100.00  100.00  100.00
+    none       5.50    5.75    4.50
+    steps    100.00  100.00  100.00
+0.6 alt2000   15.25    4.50    0.00
+    alt5000  100.00   98.50    0.00
+    double   100.00  100.00  100.00
+    none       4.75    4.75    4.25
+    steps    100.00  100.00  100.00
+Equal rates: tau by variance ratio {2: 0.93, 4: 0.83, 9: 0.73, 19: 0.69}
+Arm A, choice by detection rate: picks {'STEPD': 12, 'CUSUM': 12}, loss mean 0.031 median 0.011 max 0.153
+Arm B, choice by detection rate: picks {'CUSUM': 24}, loss mean 0.020 median 0.015 max 0.072
+Arm C, choice by detection rate: picks {'CUSUM': 24}, loss mean 0.067 median 0.000 max 0.378
+Monte Carlo 95% intervals
+               0.025   0.975
+FAR median A   7.860   8.625
+FAR median B  12.925  13.920
+FAR median C   1.300   1.395
+TDR mean A     0.867   0.874
+TDR mean B     0.922   0.928
+TDR mean C     0.638   0.651

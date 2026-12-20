@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+import java.util.*;import java.io.*;import java.nio.file.*;import java.util.concurrent.*;
+public class Diag{public static void main(String[] a)throws Exception{Map<String,List<String[]>> M=new TreeMap<>();for(String l:Files.readAllLines(Paths.get(a[0]))){String[] q=l.split(",");M.computeIfAbsent(q[0],k->new ArrayList<>()).add(q);}
+int n=50000,w=10000;List<Callable<String>> J=new ArrayList<>();for(String c:M.keySet()){byte[][] S=E.rd(a[1]+"/"+c+".bin",n);for(int r0=0;r0<100;r0++){final int r=r0;final byte[] x=S[r];J.add(()->{SplittableRandom R=new SplittableRandom(77L*r+c.hashCode());int W=n/w;byte[][] y=new byte[W][];double sb=0;for(int i=0;i<W;i++){double b=E.pw(x,i*w,(i+1)*w);sb+=b/W;y[i]=E.boot(x,i*w,(i+1)*w,b,1,R)[0];}StringBuilder o=new StringBuilder();for(String[] q:M.get(c)){E.Sp s=null;for(E.Sp z:E.T)if(z.n.equals(q[1]))s=z;double v=Double.parseDouble(q[2]);int f=0,g=0;for(int i=0;i<W;i++){f+=E.cnt(E.mk(s,v),x,i*w,(i+1)*w);g+=E.cnt(E.mk(s,v),y[i],0,w);}o.append(c+","+r+","+q[1]+","+f+","+g+","+sb+"\n");}return o.toString();});}}
+E.par(J,a[2],"cond,rep,det,fresh,resampled,block");}}

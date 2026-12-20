@@ -1,0 +1,3 @@
+s2/MK_p0.2_k4.bin 6 MK_p0.2_k4
+s2/MK_p0.2_k9.bin 6 MK_p0.2_k9
+s2/LM_p0.2_k9.bin 6 LM_p0.2_k9

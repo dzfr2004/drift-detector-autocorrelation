@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
+import java.util.*;import java.io.*;import java.nio.file.*;import java.util.concurrent.*;import moa.classifiers.core.driftdetection.*;
+// E2 operating curves: alarms on 20,000 drift-free errors and response to six changes for a grid of thresholds
+public class Curves{public static void main(String[] a)throws Exception{int nc=10000,n0=10000,H=2000,V=6,n=nc+n0+V*H;List<Callable<String>> J=new ArrayList<>();for(String l:Files.readAllLines(Paths.get(a[0]))){String[] q=l.split(" ");byte[][] S=E.rd(q[0],n);for(int r0=0;r0<S.length;r0++){final int r=r0;J.add(()->{byte[] x=S[r];StringBuilder o=new StringBuilder();for(E.Sp s:E.T)for(int g=0;g<E.K;g+=4){double v=s.g(g);int fc=E.cnt(E.mk(s,v),x,0,nc);int fa=0;StringBuilder z=new StringBuilder();for(int k=0;k<V;k++){AbstractChangeDetector d=E.mk(s,v);fa=E.cnt(d,x,nc,nc+n0);int b=nc+n0+k*H,dl=-1;for(int i=b;i<b+H;i++){d.input(x[i]);if(d.getChange()){dl=i-b+1;break;}}z.append(","+dl);}
+  o.append(q[2]+","+r+","+s.n+","+g+","+fc+","+fa+z+"\n");if(fa==0&&fc==0&&z.toString().equals(",-1,-1,-1,-1,-1,-1"))break;}return o.toString();});}}E.par(J,a[1],"cond,rep,det,g,fc,fa,d0,d1,d2,d3,d4,d5");}}

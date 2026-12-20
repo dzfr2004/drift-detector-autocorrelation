@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the article and this archive."
+title: "Code and results for: False Alarms and Rankings of Error-Rate Drift Detectors under Autocorrelated Errors: A Matched Comparison"
+type: software
+authors:
+  - given-names: "Dzul"
+    family-names: "Firdaus"
+    orcid: "https://orcid.org/0009-0000-1903-6845"
+    affiliation: "Department of Computing, Universiti Teknologi PETRONAS"
+  - given-names: "Emelia Akashah"
+    family-names: "Patah Akhir"
+    affiliation: "Department of Computing, Universiti Teknologi PETRONAS"
+    # add orcid here when Dr. Emelia gives it
+# add the Zenodo DOI after the first release:  doi: "10.5281/zenodo.NNNNNNN"
+# Several licences apply to different parts. See "Licence" in README.md.
+repository-code: "https://github.com/dzfr2004/drift-detector-autocorrelation"

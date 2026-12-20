@@ -1,0 +1,36 @@
+# ADWINChangeDetector 
+   input=error   detected 100/100  pre-change alarms 0
+   input=correct detected 0/100  pre-change alarms 0
+# CusumDM 
+   input=error   detected 100/100  pre-change alarms 0
+   input=correct detected 0/100  pre-change alarms 2
+# DDM 
+   input=error   detected 92/100  pre-change alarms 45
+   input=correct detected 0/100  pre-change alarms 3
+# EDDM 
+   input=error   detected 99/100  pre-change alarms 960
+   input=correct detected 0/100  pre-change alarms 412
+# EWMAChartDM 
+   input=error   detected 100/100  pre-change alarms 805
+   input=correct detected 0/100  pre-change alarms 0
+# GeometricMovingAverageDM 
+   input=error   detected 0/100  pre-change alarms 0
+   input=correct detected 0/100  pre-change alarms 0
+# HDDM_A_Test 
+   input=error   detected 100/100  pre-change alarms 2
+   input=correct detected 3/100  pre-change alarms 0
+# HDDM_W_Test 
+   input=error   detected 100/100  pre-change alarms 16
+   input=correct detected 77/100  pre-change alarms 12
+# PageHinkleyDM 
+   input=error   detected 100/100  pre-change alarms 0
+   input=correct detected 0/100  pre-change alarms 0
+# RDDM 
+   input=error   detected 100/100  pre-change alarms 91
+   input=correct detected 0/100  pre-change alarms 45
+# SEEDChangeDetector 
+   input=error   detected 100/100  pre-change alarms 1
+   input=correct detected 100/100  pre-change alarms 1
+# STEPD 
+   input=error   detected 99/100  pre-change alarms 89
+   input=correct detected 99/100  pre-change alarms 89

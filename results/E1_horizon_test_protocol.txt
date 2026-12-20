@@ -1,0 +1,10 @@
+Horizon test, fixed before the new sequences were generated
+1. Horizons are frozen at the values chosen in the first analysis (most frequent value over folds; lower value in a tie): ADWIN 200, CUSUM 500, DDM 30, EDDM 30, EWMA 2, HDDM-A 10, HDDM-W 20, PH 1000, RDDM 20, SEED 50, STEPD 20.
+2. Models are frozen: log2 false alarm rate on log variance ratio at the horizon and its square, one intercept per error rate, fitted only to independent, Markov and autoregressive errors of E1.
+3. New dependence forms, never used before: (a) DAR(10): with probability rho copy one of the last ten errors chosen at random; (b) hidden two-state regimes with mean duration 200 and error rates p(1-d), p(1+d); (c) thresholded Gaussian with half autoregressive and half long-memory variance.
+4. Error rates 0.1 and 0.2, target variance ratio at 1,000 of 4 and 9, 200 sequences of 50,000 each.
+5. Outcome per detector: median absolute log2 prediction error over the 12 conditions with at least 0.1 alarms per 10,000.
+6. Comparisons: ratio at 1,000 instances; one common horizon of 30 for all detectors; horizons taken from definitions where one exists (STEPD window 30; EWMA 1/lambda = 5; HDDM-W 1/lambda = 20).
+7. The horizon account is supported if the frozen horizons give a smaller error than 1,000 instances in at least 9 of the 10 detectors whose horizon is not 1,000.
+Written 2026-12-20 08:04:24 +0000
+Amendment 2026-12-20 08:05:09 +0000: the first sequences of form (c) missed the target ratio (11 to 17 at 1,000), because long memory with H = 0.8 alone exceeded it. H is now solved so that the long-memory half gives half of the excess ratio. Changed before any alarm count of the new sequences was read.
