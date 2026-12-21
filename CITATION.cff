@@ -9,8 +9,8 @@ authors:
     affiliation: "Department of Computing, Universiti Teknologi PETRONAS"
   - given-names: "Emelia Akashah"
     family-names: "Patah Akhir"
+    orcid: "https://orcid.org/0000-0002-7620-6625"
     affiliation: "Department of Computing, Universiti Teknologi PETRONAS"
-    # add orcid here when Dr. Emelia gives it
 # add the Zenodo DOI after the first release:  doi: "10.5281/zenodo.NNNNNNN"
 # Several licences apply to different parts. See "Licence" in README.md.
 repository-code: "https://github.com/dzfr2004/drift-detector-autocorrelation"

@@ -8,7 +8,7 @@ Code and result files for the article by Dzul Firdaus and Emelia Akashah Patah A
 This recomputes every number of the abstract and the main values of E1 to E4 and Online Resource 1. Values come from `raw/` where possible. The change test, the positive control, the horizon test and the E3 scores are read from tables in `results/`.
 
 ## Contents
-- `code/Engine_E1_to_E4.java`: detectors, arms, learners and drift injection. Main class `E`.
+- `code/Engine_E1_to_E4.java`: detectors, arms, learners and drift injection. Main class `E`. Runs on one thread unless started with `-Dthreads=N`.
 - `code/PositiveControl.java`: E4 positive control. Uses the engine.
 - `code/reference_charts.c`: Bernoulli and Markov CUSUM charts (Mousavi and Reynolds 2009).
 - `code/run1.sh`, `run2.sh`, `run3.sh`: commands used. `run3.sh` reruns HDDM-W with isolated copies, because the MOA class keeps static state. These are records of the commands. See "Known gaps".
@@ -20,6 +20,7 @@ This recomputes every number of the abstract and the main values of E1 to E4 and
 - `results/E1_horizon_test_protocol.txt`: the horizon test as written before the new sequences were generated, with one amendment.
 - `code/analysis_cells_in_order.py`: every analysis cell in the order it was run. A record, not a one-click script.
 - `code/generate_sequences.py`: writes the simulated sequences of E1 and E2 and the lists that the Java engine reads (`python code/generate_sequences.py OUTPUT_FOLDER`, 37 s on an Apple Silicon Mac, about 600 MB). See "Tested versions and run times" for how its output compares with `code/params.csv`.
+- `code/check_threshold_search.py`: checks on the saved E2 operating curves that bisection finds the same threshold as an exhaustive search.
 - `code/compare_rerun.py`: compares a rerun of the Java engine with the saved rows in `raw/`.
 - `code/figures.py`: figures of the article. Edit the path at the top.
 - `raw/`: one row per stream for E1 and E2, and the E2 operating curves. `results/`: tables behind the article.
@@ -36,7 +37,7 @@ Rules written before the runs they describe: `results/Further_changes_protocol.t
    (cd seq && grep MK_p0.2_k4 list1.txt > one1.txt && java -Xmx5g -cp ../moa.jar:.. E e1 one1.txt ../e1_rerun.csv)
    python code/compare_rerun.py e1 e1_rerun.csv
    ```
-   HDDM-W needs one thread. The engine uses two, and the MOA class of HDDM-W shares static state between them, so its results change from run to run. To reproduce the saved HDDM-W rows, change `newFixedThreadPool(2)` to `newFixedThreadPool(1)` in `E.java` and compile again.
+   HDDM-W needs one thread, because its MOA class shares static state between threads. The engine therefore uses one thread by default. The original runs used two threads, and separate copies of the HDDM-W class. `-Dthreads=2` is faster, but then the HDDM-W rows are wrong and change from run to run.
 4. Download the public streams listed in Table 3 of the article. They are not included, because several have no clear licence. INSECTS came from two public GitHub copies: `durga256/OnlineLearning_ML` (abrupt balanced, SHA-256 e4819251b250...) and `w4k2/stream-datasets` (abrupt imbalanced, cut at 20 MB, two merged classes).
 
 ## Tested versions and run times
@@ -46,7 +47,9 @@ Tested on macOS (Apple Silicon) with Python 3.14.6, numpy 2.5.5, pandas 3.1.2 an
 The main Java runs took about five hours in total on two CPU cores, as stated in the article.
 
 ## Known gaps
-- `run2.sh` calls a Java class `F` and `run3.sh` uses a folder `h` with isolated copies of HDDM-W. Neither is in this repository. The commands that need them will not run as written. For HDDM-W, the one-thread change above replaces `h`. It was tested on one E2 condition (`MK_p0.2_k4`), where all rows were identical to the saved ones.
+- `run2.sh` called a Java class `F` in two commands. It was used for a side check of HDDM-W on two streams, which is not reported in the article. The class is not in this repository, so the two commands are now commented out.
+- `run3.sh` used a folder `h` with separate copies of HDDM-W, which is also not in this repository. One thread replaces it. All 52 E1 and 26 E2 conditions were rerun this way by the AI assistant on 20 December 2026, for every detector, on macOS (Apple Silicon). All 468,000 E2 rows were identical to `raw/e2_streams.csv.gz`. In E1, 124,798 of 124,800 rows were identical to `raw/e1_sequences.csv.gz`; two rows of `LM_p0.05_k19` differ by one alarm. The published engine also does not have the `-Donly` filter that `run3.sh` uses, so it runs every detector. E3 and E4 were not rerun.
+- Only the INSECTS copies have a recorded source here. The download addresses and checksums of the other public streams are not listed, so a later download may differ from the copy used.
 - The simulated sequence files were not compared byte for byte with the original run, because the originals were not kept.
 - The code was written and run with the AI assistant Claude (Anthropic). The authors have not yet checked it by hand.
 

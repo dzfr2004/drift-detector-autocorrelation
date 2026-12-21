@@ -1,3 +1,4 @@
+# Record of the original commands. Folder h and the -Donly filter are not in this repository; run the engine on one thread instead. See README.md.
 set -x
 java -Xmx2g -Donly=HDDM-W -cp moa.jar:h E e3 d/Electricity.csv Electricity PBO 50 2500 0 100000 oh/e3_Electricity_A.csv
 java -Xmx2g -Donly=HDDM-W -cp moa.jar:h E e3 d/Electricity.csv Electricity P 50 2500 2500 100000 oh/e3_Electricity_G.csv
