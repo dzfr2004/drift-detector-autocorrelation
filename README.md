@@ -2,6 +2,10 @@
 
 Code and result files for the article by Dzul Firdaus and Emelia Akashah Patah Akhir (draft, December 2026).
 
+[![DOI](https://zenodo.org/badge/github/1504377384.svg)](https://doi.org/10.5281/zenodo.25469745)
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25469745 (this DOI always points to the latest version).
+
 ## Check the headline numbers
     pip install numpy pandas scipy
     python code/check_headline_numbers.py

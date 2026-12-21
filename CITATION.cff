@@ -11,6 +11,6 @@ authors:
     family-names: "Patah Akhir"
     orcid: "https://orcid.org/0000-0002-7620-6625"
     affiliation: "Department of Computing, Universiti Teknologi PETRONAS"
-# add the Zenodo DOI after the first release:  doi: "10.5281/zenodo.NNNNNNN"
+doi: "10.5281/zenodo.25469745"
 # Several licences apply to different parts. See "Licence" in README.md.
 repository-code: "https://github.com/dzfr2004/drift-detector-autocorrelation"
